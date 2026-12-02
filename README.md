@@ -16,11 +16,12 @@ For full requirements and scope, see [docs/SRS.md](docs/SRS.md).
 | Testing | JUnit 5, Mockito, AssertJ, Spring MockMvc, Testcontainers |
 | Local Containers | Docker Compose |
 | CI | GitHub Actions |
-| Frontend | React + TypeScript (planned for M1) |
+| Frontend | React, TypeScript (strict), Vite, Tailwind CSS, React Router, Vitest |
 
 ## Prerequisites
 
 - **Java 25 (LTS)** (e.g., Eclipse Temurin 25)
+- **Node.js 24+** and **npm** (for the frontend)
 - **Docker Desktop** (for PostgreSQL locally and Testcontainers in integration tests)
 - **Git**
 
@@ -76,6 +77,8 @@ For full requirements and scope, see [docs/SRS.md](docs/SRS.md).
 
 ## Running Tests
 
+### Backend
+
 Tests use JUnit 5, MockMvc, and Testcontainers (which spins up a real PostgreSQL 17 container automatically — make sure Docker is running):
 
 ```bash
@@ -85,12 +88,33 @@ cd backend
 
 On Windows PowerShell, use `.\mvnw.cmd verify`.
 
+## Running the Frontend
+
+With the backend running on `http://localhost:8080`:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Vite starts on `http://localhost:5173` and proxies `/api` requests to `http://localhost:8080`.
+
+To run frontend tests and type-check/build:
+
+```bash
+cd frontend
+npm test
+npm run build
+```
+
 ## Project Structure
 
 ```text
 perfume-advisor/
 ├── .github/workflows/   # GitHub Actions CI workflows
 ├── backend/             # Spring Boot 4 backend (Maven)
+├── frontend/            # React + TypeScript + Vite + Tailwind frontend
 ├── docs/
 │   ├── SRS.md           # Software Requirements Specification
 │   └── adr/             # Architecture Decision Records
