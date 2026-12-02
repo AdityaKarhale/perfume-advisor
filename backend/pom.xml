@@ -46,10 +46,16 @@
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
 
-        <!-- Security: DelegatingPasswordEncoder (bcrypt) for password hashing -->
+        <!-- Security: DelegatingPasswordEncoder (bcrypt) and SecurityFilterChain -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+
+        <!-- OAuth2 Resource Server: Nimbus JWT encoder/decoder for HS256 JWT cookies -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security-oauth2-resource-server</artifactId>
         </dependency>
 
         <!-- Flyway: versioned database migrations -->
