@@ -12,6 +12,12 @@ spring:
 
 app:
   version: "@project.version@"
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration: 24h
+  cookie:
+    name: access_token
+    secure: true
 
 ---
 spring:
@@ -23,3 +29,7 @@ spring:
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
+
+app:
+  cookie:
+    secure: false
