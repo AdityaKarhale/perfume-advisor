@@ -1,5 +1,7 @@
 package com.perfumeadvisor;
 
+import java.util.TimeZone;
+
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -17,6 +19,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class PerfumeAdvisorApplication {
 
     public static void main(String[] args) {
+        // PostgreSQL 17 rejects Windows' legacy "Asia/Calcutta" JVM timezone name;
+        // force UTC before HikariCP/JDBC opens database connections.
+        TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
         SpringApplication.run(PerfumeAdvisorApplication.class, args);
     }
 }
