@@ -7,6 +7,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Locale;
 import java.util.Optional;
+import java.util.UUID;
 
 /**
  * Application service for user lookups and creation.
@@ -31,6 +32,11 @@ public class UserService {
     public Optional<User> findByEmail(String email) {
         String normalizedEmail = normalizeEmail(email);
         return userRepository.findByEmail(normalizedEmail);
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<User> findById(UUID id) {
+        return userRepository.findById(id);
     }
 
     private static String normalizeEmail(String email) {
